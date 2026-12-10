@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CAMWEB, votre agence de solutions numériques à Douala et au Cameroun. Création de sites web, boutiques e-commerce, infographie, design graphique, marketing digital, montage vidéo et assistance informatique.">
+<!-- SEO -->
+<meta name="robots" content="index, follow">
+<meta name="author" content="CAMWEB">
+<meta name="language" content="French">
+<meta name="theme-color" content="#0a2a6e">
+
+<!-- PARTAGE WHATSAPP ET FACEBOOK -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="CAMWEB | Solutions numériques au Cameroun">
+<meta property="og:description" content="Création web, design graphique, marketing digital et services numériques. Concrétisons vos projets avec CAMWEB.">
+<meta property="og:locale" content="fr_CM">
+<title>CAMWEB | Création de sites web et services numériques à Douala</title>
+
+<style>
+:root {
+    --fond: #eef3fc;
+    --carte: #ffffff;
+    --primary: #1459e0;
+    --bleu-nuit: #0a2a6e;
+    --jaune: #f5b400;
+    --texte: #26344a;
+    --gris: #718096;
+    --bordure: #e1e8f3;
+    --ombre: 0 12px 35px rgba(10,42,110,.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+.container {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--bordure);
+    backdrop-filter: blur(12px);
+}
+
+nav {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--bleu-nuit);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--bleu-nuit);
+    transition: .25s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: var(--bleu-nuit);
+    cursor: pointer;
+}
+
+/* BOUTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 23px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid var(--primary);
+    transition: .25s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--bleu-nuit);
+    border-color: var(--bleu-nuit);
+    transform: translateY(-2px);
+}
+
+.btn-light {
+    background: white;
+    color: var(--bleu-nuit);
+    border-color: white;
+}
+
+.btn-light:hover {
+    background: var(--jaune);
+    border-color: var(--jaune);
+    color: var(--bleu-nuit);
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border-color: rgba(255,255,255,.55);
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--bleu-nuit);
+}
+
+/* HERO */
+
+.hero {
+    background: #0a2a6e;
+    padding: 105px 0 115px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* PHOTOS EN ARRIÈRE-PLAN */
+
+.hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-slides img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: defilement 25s infinite;
+}
+
+.hero-slides img:nth-child(1) { animation-delay: 0s; }
+.hero-slides img:nth-child(2) { animation-delay: 5s; }
+.hero-slides img:nth-child(3) { animation-delay: 10s; }
+.hero-slides img:nth-child(4) { animation-delay: 15s; }
+.hero-slides img:nth-child(5) { animation-delay: 20s; }
+
+/* TRANSITION DES PHOTOS */
+
+@keyframes defilement {
+    0% { opacity: 0; }
+    5% { opacity: 1; }
+    20% { opacity: 1; }
+    25% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* VOILE BLEU TRANSPARENT */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        rgba(10, 42, 110, .58),
+        rgba(20, 89, 224, .42)
+    );
+    z-index: 1;
+}
+
+/* CONTENU DE L'ACCUEIL */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.15);
+    color: #ffdb70;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.12;
+    margin-bottom: 24px;
+    letter-spacing: -1.5px;
+}
+
+.hero h1 span {
+    color: var(--jaune);
+}
+
+.hero p {
+    max-width: 620px;
+    color: #ffffff;
+    font-size: 17px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* BANDEAU */
+
+.trust-band {
+    background: white;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.trust-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 23px 0;
+    gap: 20px;
+    text-align: center;
+}
+
+.trust-item {
+    font-size: 14px;
+    color: var(--bleu-nuit);
+    font-weight: 700;
+}
+
+.trust-item span {
+    display: block;
+    font-size: 12px;
+    color: var(--gris);
+    font-weight: 400;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 48px;
+}
+
+.section-heading small {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 35px;
+    line-height: 1.25;
+    color: var(--bleu-nuit);
+    margin: 10px 0 13px;
+}
+
+.section-heading p {
+    color: var(--gris);
+    font-size: 15px;
+}
+
+/* A PROPOS */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-visual {
+    min-height: 350px;
+    background:
+        linear-gradient(rgba(10,42,110,.55), rgba(10,42,110,.65)),
+        url("images/07-ma-photo.jpg") center/cover no-repeat;
+    border-radius: 18px;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+.about-visual::before {
+    content: "CAMWEB";
+    position: absolute;
+    top: 25px;
+    right: -15px;
+    font-size: 65px;
+    font-weight: 900;
+    color: rgba(255,255,255,.08);
+}
+
+.visual-line {
+    height: 5px;
+    width: 65px;
+    background: var(--jaune);
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.about-visual h3 {
+    font-size: 29px;
+    max-width: 350px;
+    line-height: 1.3;
+}
+
+.about-visual p {
+    color: #dce7fa;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.about-text h2 {
+    color: var(--bleu-nuit);
+    font-size: 34px;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--gris);
+    margin-bottom: 17px;
+}
+
+.check-list {
+    margin: 25px 0;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 13px 0;
+    color: var(--bleu-nuit);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.check-icon {
+    width: 23px;
+    height: 23px;
+    background: #dce9ff;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* SERVICES */
+
+.services {
+    background: white;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: var(--fond);
+    padding: 30px 25px;
+    border-radius: 13px;
+    border: 1px solid transparent;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: #cbdcff;
+    box-shadow: var(--ombre);
+    background: white;
+}
+
+.service-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: #dce9ff;
+    color: var(--primary);
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.service-video {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.service-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.service-card {
+    background: var(--fond);
+    padding: 20px;
+    border-radius: 13px;
+    border: 1px solid transparent;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: #cbdcff;
+    box-shadow: var(--ombre);
+    background: white;
+}
+
+.service-icon svg {
+    width: 25px;
+    height: 25px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.service-card h3 {
+    font-size: 19px;
+    color: var(--bleu-nuit);
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 14px;
+    color: var(--gris);
+    margin-bottom: 15px;
+}
+
+.service-card ul {
+    list-style: none;
+    border-top: 1px solid var(--bordure);
+    padding-top: 14px;
+}
+
+.service-card li {
+    font-size: 13px;
+    color: #52627a;
+    margin: 8px 0;
+}
+
+.service-card li::before {
+    content: "•";
+    color: var(--primary);
+    font-weight: bold;
+    margin-right: 9px;
+}
+
+/* AVANTAGES */
+
+.advantages {
+    background: var(--fond);
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.advantage-card {
+    background: white;
+    border-radius: 13px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(10,42,110,.035);
+}
+
+.advantage-number {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.advantage-card h3 {
+    color: var(--bleu-nuit);
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.advantage-card p {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* REALISATIONS */
+
+.projects {
+    background: white;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    border: 1px solid var(--bordure);
+    border-radius: 13px;
+    overflow: hidden;
+    background: white;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--ombre);
+}
+
+.project-cover {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-card {
+    border: 1px solid var(--bordure);
+    border-radius: 13px;
+    overflow: hidden;
+    background: white;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--ombre);
+}
+
+.project-description {
+    padding: 23px;
+}
+
+.project-description small {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.project-description h3 {
+    color: var(--bleu-nuit);
+    margin: 7px 0;
+}
+
+.project-description p {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+/* OFFRES */
+
+.pricing {
+    background: var(--fond);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.price-card {
+    background: white;
+    padding: 32px 27px;
+    border-radius: 14px;
+    border: 1px solid var(--bordure);
+}
+
+.price-card.featured {
+    border: 2px solid var(--primary);
+    box-shadow: var(--ombre);
+    position: relative;
+}
+
+.popular {
+    position: absolute;
+    top: -13px;
+    right: 20px;
+    background: var(--jaune);
+    color: var(--bleu-nuit);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.price-card h3 {
+    color: var(--bleu-nuit);
+    font-size: 20px;
+}
+
+.price-card .price {
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 900;
+    margin: 12px 0 18px;
+}
+
+.price-card p {
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.price-card ul {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.price-card li {
+    color: #52627a;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.price-card li::before {
+    content: "✓";
+    color: var(--primary);
+    font-weight: 900;
+    margin-right: 10px;
+}
+
+.price-card .btn {
+    width: 100%;
+}
+
+/* CONTACT */
+
+.contact {
+    background: linear-gradient(120deg, #0a2a6e, #123f87);
+    color: white;
+}
+
+.contact .section-heading h2 {
+    color: white;
+}
+
+.contact .section-heading p {
+    color: #dce7fa;
+}
+
+.contact .section-heading small {
+    color: var(--jaune);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.contact-info h3 {
+    font-size: 27px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    color: #dce7fa;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.contact-detail {
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    padding: 15px 0;
+    font-size: 14px;
+    color: #e5edfb;
+}
+
+.contact-form {
+    background: white;
+    color: var(--texte);
+    padding: 32px;
+    border-radius: 14px;
+}
+
+.contact-form h3 {
+    color: var(--bleu-nuit);
+    margin-bottom: 22px;
+    font-size: 22px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 14px;
+    border: 1px solid var(--bordure);
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fbfcff;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus {
+    border-color: var(--primary);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form button {
+    width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+    background: #061b46;
+    color: #c4d1e6;
+    padding: 30px 0;
+    text-align: center;
+    font-size: 13px;
+}
+
+.footer-logo {
+    font-size: 23px;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.footer-logo span {
+    color: var(--jaune);
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* BOUTON WHATSAPP */
+
+.whatsapp {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 999;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.20);
+    transition: .3s;
+}
+
+.whatsapp svg {
+    width: 34px;
+    height: 34px;
+}
+
+.whatsapp:hover {
+    background: #128C7E;
+    transform: translateY(-4px);
+}
+
+/* BOUTON RETOUR EN HAUT */
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 100px;
+    width: 48px;
+    height: 48px;
+    background: var(--bleu-nuit);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: .3s;
+    z-index: 998;
+    box-shadow: 0 5px 18px rgba(0,0,0,.2);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--primary);
+    transform: translateY(-4px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,.08);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid,
+    .advantages-grid,
+    .project-grid,
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 560px) {
+    .service-grid,
+    .advantages-grid,
+    .project-grid,
+    .pricing-grid,
+    .trust-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 75px 0 85px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .section-heading h2,
+    .about-text h2 {
+        font-size: 28px;
+    }
+
+    .about-visual {
+        min-height: 290px;
+    }
+
+    .contact-form {
+        padding: 23px;
+    }
+
+    .trust-content {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+
+        <a href="#accueil" class="logo">CAM<span>WEB</span></a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#accueil">Accueil</a>
+            <a href="#apropos">À propos</a>
+            <a href="#services">Services</a>
+            <a href="#realisations">Réalisations</a>
+            <a href="#offres">Offres</a>
+            <a href="#contact" class="btn">Nous contacter</a>
+        </div>
+
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Ouvrir le menu">☰</button>
+
+    </nav>
+</header>
+
+<main>
+
+<!-- ACCUEIL -->
+
+<section class="hero" id="accueil">
+
+    <!-- CARROUSEL DE PHOTOS -->
+    <div class="hero-slides">
+
+        <img src="images/01-developpement.jpg" alt="Création web">
+
+        <img src="images/02-infographie.jpg" alt="Infographie">
+
+        <img src="images/03-marketing.jpg" alt="Marketing digital">
+
+        <img src="images/05-assistance.jpg" alt="Assistance informatique">
+
+        <img src="images/06-bureautique et document.jpg" alt="Bureautique">
+
+    </div>
+
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="hero-label">AGENCE DE SOLUTIONS NUMÉRIQUES</div>
+
+            <h1>
+                Donnons vie à vos idées grâce au <span>numérique.</span>
+            </h1>
+
+            <p>
+                CAMWEB accompagne les particuliers, entrepreneurs et entreprises
+                dans la réalisation de leurs projets numériques.
+                Créativité, technologie et solutions adaptées à vos ambitions.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-light">Découvrir nos services</a>
+                <a href="#contact" class="btn btn-outline">Parler de votre projet</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="trust-band">
+    <div class="container trust-content">
+
+        <div class="trust-item">
+            Solutions numériques
+            <span>Pour particuliers et entreprises</span>
+        </div>
+
+        <div class="trust-item">
+            Créativité et technologie
+            <span>Des idées transformées en projets</span>
+        </div>
+
+        <div class="trust-item">
+            Accompagnement personnalisé
+            <span>Des services adaptés à vos besoins</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- A PROPOS -->
+
+<section id="apropos">
+    <div class="container about-grid">
+
+        <div class="about-visual">
+            <div class="visual-line"></div>
+            <h3>Votre vision mérite une présence numérique à sa hauteur.</h3>
+            <p>CAMWEB, votre partenaire pour concrétiser vos projets.</p>
+        </div>
+
+        <div class="about-text">
+
+            <div class="hero-label" style="background:#dce9ff;color:#1459e0">
+                QUI SOMMES-NOUS ?
+            </div>
+
+            <h2>Nous transformons vos idées en solutions concrètes.</h2>
+
+            <p>
+                CAMWEB est une agence de services numériques qui met
+                la technologie et la créativité au service des projets
+                des particuliers, entrepreneurs et entreprises.
+            </p>
+
+            <p>
+                Notre mission est de vous aider à développer votre image,
+                améliorer votre visibilité et profiter des opportunités
+                offertes par le numérique.
+            </p>
+
+            <div class="check-list">
+                <div class="check-item">
+                    <span class="check-icon">✓</span>
+                    Des solutions adaptées à vos besoins
+                </div>
+
+                <div class="check-item">
+                    <span class="check-icon">✓</span>
+                    Un accompagnement personnalisé
+                </div>
+
+                <div class="check-item">
+                    <span class="check-icon">✓</span>
+                    Une approche axée sur les résultats
+                </div>
+            </div>
+
+            <a href="#contact" class="btn">Découvrir CAMWEB</a>
+
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>NOS DOMAINES D'EXPERTISE</small>
+            <h2>Des services numériques pour tous vos besoins</h2>
+            <p>
+                Découvrez les solutions proposées par CAMWEB
+                pour développer vos activités et vos projets.
+            </p>
+        </div>
+
+        <div class="service-grid">
+
+            <article class="service-card">
+                <img class="service-image"
+     src="images/01-developpement.jpg"
+     alt="Création de sites web">
+                <h3>Création web</h3>
+                <p>Des sites internet modernes pour présenter votre activité et développer votre présence en ligne.</p>
+                <ul>
+                    <li>Sites vitrines professionnels</li>
+                    <li>Boutiques e-commerce</li>
+                    <li>Sites personnalisés</li>
+                    <li>Refonte et maintenance</li>
+                </ul>
+            </article>
+
+            <article class="service-card">
+                <img class="service-image"
+     src="images/02-infographie.jpg"
+     alt="Travail de graphisme et design">
+                <h3>Infographie et design</h3>
+                <p>Une identité visuelle professionnelle pour valoriser votre marque et vos communications.</p>
+                <ul>
+                    <li>Création de logos</li>
+                    <li>Flyers et affiches</li>
+                    <li>Cartes de visite</li>
+                    <li>Visuels publicitaires</li>
+                </ul>
+            </article>
+
+            <article class="service-card">
+                <img class="service-image"
+     src="images/03-marketing.jpg"
+     alt="Marketing digital">
+                <h3>Marketing digital</h3>
+                <p>Développez votre visibilité et améliorez votre communication sur les plateformes numériques.</p>
+                <ul>
+                    <li>Gestion des réseaux sociaux</li>
+                    <li>Création de contenus</li>
+                    <li>Publicité digitale</li>
+                    <li>Communication numérique</li>
+                </ul>
+            </article>
+
+            <article class="service-card">
+
+    <video class="service-video" autoplay muted loop playsinline preload="metadata">
+        <source src="images/04-montage.mp4" type="video/mp4">
+        Votre navigateur ne prend pas en charge cette vidéo.
+    </video>
+
+    <h3>Montage vidéo</h3>
+
+    <p>Des contenus audiovisuels conçus pour présenter vos idées et capter l'attention.</p>
+
+    <ul>
+        <li>Vidéos publicitaires</li>
+        <li>Montage vidéo</li>
+        <li>Contenus pour réseaux sociaux</li>
+        <li>Présentations vidéo</li>
+    </ul>
+
+</article>
+
+            <article class="service-card">
+                <img class="service-image"
+     src="images/05-assistance.jpg"
+     alt="Assistance informatique">
+                <h3>Assistance informatique</h3>
+                <p>Un accompagnement technique pour faciliter l'utilisation de vos équipements et logiciels.</p>
+                <ul>
+                    <li>Installation de logiciels</li>
+                    <li>Configuration informatique</li>
+                    <li>Assistance technique</li>
+                    <li>Conseils numériques</li>
+                </ul>
+            </article>
+
+            <article class="service-card">
+                <img class="service-image"
+     src="images/06-bureautique et document.jpg"
+     alt="Travail de bureautique sur ordinateur">
+                <h3>Bureautique et documents</h3>
+                <p>La création, la mise en forme et le traitement de vos documents professionnels.</p>
+                <ul>
+                    <li>Documents Word</li>
+                    <li>Tableaux Excel</li>
+                    <li>Présentations PowerPoint</li>
+                    <li>Conversion de fichiers PDF</li>
+                </ul>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- AVANTAGES -->
+
+<section class="advantages">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>NOTRE ENGAGEMENT</small>
+            <h2>Pourquoi choisir CAMWEB ?</h2>
+            <p>
+                Nous accordons de l'importance à la qualité du travail,
+                à la communication et à la satisfaction de nos clients.
+            </p>
+        </div>
+
+        <div class="advantages-grid">
+
+            <div class="advantage-card">
+                <div class="advantage-number">01</div>
+                <h3>Approche personnalisée</h3>
+                <p>Chaque projet est étudié afin de proposer une solution cohérente avec vos objectifs.</p>
+            </div>
+
+            <div class="advantage-card">
+                <div class="advantage-number">02</div>
+                <h3>Créativité et innovation</h3>
+                <p>Nous privilégions des idées modernes et des solutions adaptées aux usages numériques.</p>
+            </div>
+
+            <div class="advantage-card">
+                <div class="advantage-number">03</div>
+                <h3>Accompagnement</h3>
+                <p>Nous restons à votre écoute pour suivre votre projet et répondre à vos besoins.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- REALISATIONS -->
+
+<section class="projects" id="realisations">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>NOS DOMAINES DE RÉALISATION</small>
+            <h2>Des projets qui prennent forme</h2>
+            <p>
+                Voici quelques catégories de projets que CAMWEB
+                peut réaliser pour ses clients.
+            </p>
+        </div>
+
+        <div class="project-grid">
+
+    <!-- PROJET 1 -->
+    <article class="project-card">
+
+        <img class="project-cover"
+             src="images/01-developpement.jpg"
+             alt="Exemple de création web">
+
+        <div class="project-description">
+            <small>CRÉATION WEB</small>
+            <h3>Site internet professionnel</h3>
+            <p>Conception de sites modernes et adaptés aux besoins des entreprises.</p>
+        </div>
+
+    </article>
+
+    <!-- PROJET 2 -->
+    <article class="project-card">
+
+        <img class="project-cover"
+             src="images/02-infographie.jpg"
+             alt="Exemple de travail graphique">
+
+        <div class="project-description">
+            <small>IDENTITÉ VISUELLE</small>
+            <h3>Design et communication</h3>
+            <p>Création de logos, affiches, flyers et supports publicitaires.</p>
+        </div>
+
+    </article>
+
+    <!-- PROJET 3 -->
+    <article class="project-card">
+
+        <img class="project-cover"
+             src="images/03-marketing.jpg"
+             alt="Exemple de marketing digital">
+
+        <div class="project-description">
+            <small>MARKETING DIGITAL</small>
+            <h3>Communication numérique</h3>
+            <p>Création de contenus et accompagnement pour développer la visibilité en ligne.</p>
+        </div>
+
+    </article>
+
+</div>
+    </div>
+</section>
+
+<!-- OFFRES -->
+
+<section class="pricing" id="offres">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>NOS FORMULES</small>
+            <h2>Une solution adaptée à votre projet</h2>
+            <p>
+                Chaque demande étant différente, nous établissons
+                un devis selon vos besoins et votre budget.
+            </p>
+        </div>
+
+        <div class="pricing-grid">
+
+            <div class="price-card">
+                <h3>Essentiel</h3>
+                <div class="price">Sur devis</div>
+                <p>Pour les besoins numériques ponctuels.</p>
+                <ul>
+                    <li>Design graphique</li>
+                    <li>Création de documents</li>
+                    <li>Assistance informatique</li>
+                    <li>Conseils numériques</li>
+                </ul>
+                <a href="#contact" class="btn">Demander un devis</a>
+            </div>
+
+            <div class="price-card featured">
+                <span class="popular">OFFRE PROFESSIONNELLE</span>
+                <h3>Professionnel</h3>
+                <div class="price">Sur devis</div>
+                <p>Pour les entrepreneurs et les petites entreprises.</p>
+                <ul>
+                    <li>Création de site vitrine</li>
+                    <li>Identité visuelle</li>
+                    <li>Supports publicitaires</li>
+                    <li>Accompagnement personnalisé</li>
+                </ul>
+                <a href="#contact" class="btn">Demander un devis</a>
+            </div>
+
+            <div class="price-card">
+                <h3>Business</h3>
+                <div class="price">Sur devis</div>
+                <p>Pour les projets numériques plus complets.</p>
+                <ul>
+                    <li>Site e-commerce</li>
+                    <li>Solutions numériques</li>
+                    <li>Communication digitale</li>
+                    <li>Suivi de projet</li>
+                </ul>
+                <a href="#contact" class="btn">Demander un devis</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>CONTACTEZ-NOUS</small>
+            <h2>Votre prochain projet commence ici.</h2>
+            <p>
+                Présentez-nous votre besoin et échangeons
+                sur la meilleure solution pour le concrétiser.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+
+                <h3>Construisons ensemble votre présence numérique.</h3>
+
+                <p>
+                    Pour une demande de prestation, un devis ou
+                    une simple prise de renseignement, contactez CAMWEB.
+                </p>
+
+                <div class="contact-detail">
+                    <strong>Localisation</strong><br>
+                    Douala,Cameroun
+                </div>
+
+                <div class="contact-detail">
+                    <strong>WhatsApp / Téléphone</strong><br>
+                    <a href="https://wa.me/237655673601" target="_blank">
+                        237 655 67 36 01
+                    </a>
+                </div>
+
+                <div class="contact-detail">
+                    <strong>Adresse e-mail</strong><br>
+                    <a href="https://mail.google.com/mail/u/0/?fs=1&to=camweb237@gmail.com&su=Contact%20depuis%20le%20site%20web" target="_blank">
+                        camweb237@gmail.com
+                    </a>
+                </div>
+
+                <br>
+
+                <a href="#" class="btn btn-light" id="contactWhatsapp">
+                    Contacter CAMWEB
+                </a>
+
+            </div>
+
+            <form class="contact-form" id="contactForm">
+
+                <h3>Parlez-nous de votre projet</h3>
+
+                <input type="text" id="nom" placeholder="Votre nom complet" required>
+
+                <input type="email" id="email" placeholder="Votre adresse e-mail" required>
+
+                <select id="service" required>
+                    <option value="">Sélectionnez un service</option>
+                    <option>Création web</option>
+                    <option>Infographie et design</option>
+                    <option>Marketing digital</option>
+                    <option>Montage vidéo</option>
+                    <option>Assistance informatique</option>
+                    <option>Bureautique et documents</option>
+                    <option>Autre demande</option>
+                </select>
+
+                <textarea id="message" placeholder="Décrivez votre projet..." required></textarea>
+
+                <button type="submit" class="btn">Envoyer ma demande</button>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+        <div class="footer-logo">CAM<span>WEB</span></div>
+        <p>Votre partenaire de solutions numériques.</p>
+        <p>© <span id="year"></span> CAMWEB. Tous droits réservés.</p>
+    </div>
+</footer>
+
+<a href="#" class="whatsapp" id="floatingWhatsapp" aria-label="Contacter CAMWEB sur WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path fill="currentColor" d="M16 .5A15.4 15.4 0 0 0 2.7 23.7L.5 31.5l8-2.1A15.5 15.5 0 1 0 16 .5zm0 28.2a12.7 12.7 0 0 1-6.5-1.8l-.5-.3-4.8 1.3 1.3-4.7-.3-.5A12.7 12.7 0 1 1 16 28.7zm7-9.5c-.4-.2-2.2-1.1-2.5-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.5-.2.2-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.9-2-1.2-2.7-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.3-1.4 3.1s1.4 3.5 1.6 3.8c.2.2 2.7 4.1 6.5 5.7.9.4 1.7.6 2.2.7.9.3 1.8.2 2.4.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/>
+    </svg>
+</a>
+<button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+    ↑
+</button>
+
+<script>
+
+/* CONFIGURATION */
+
+const WHATSAPP_NUMBER = "237655673601";
+
+
+/* RETOUR EN HAUT */
+
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 400) {
+        backToTop.classList.add("visible");
+    } else {
+        backToTop.classList.remove("visible");
+    }
+});
+
+backToTop.addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+/* MENU MOBILE */
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+    });
+});
+
+
+/* ANNÉE AUTOMATIQUE */
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+
+/* WHATSAPP */
+
+function ouvrirWhatsApp(message) {
+
+    if (WHATSAPP_NUMBER === "237655673601") {
+        alert("Veuillez configurer votre numéro WhatsApp dans le code.");
+        return;
+    }
+
+    const url = "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+
+document.getElementById("contactWhatsapp").addEventListener("click", function(e) {
+    e.preventDefault();
+
+    ouvrirWhatsApp(
+        "Bonjour CAMWEB, je souhaite obtenir des informations sur vos services."
+    );
+});
+
+document.getElementById("floatingWhatsapp").addEventListener("click", function(e) {
+    e.preventDefault();
+
+    ouvrirWhatsApp(
+        "Bonjour CAMWEB, je souhaite discuter d'un projet numérique."
+    );
+});
+
+
+/* FORMULAIRE */
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const nom = document.getElementById("nom").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const service = document.getElementById("service").value;
+    const message = document.getElementById("message").value.trim();
+
+    const texte =
+        "Bonjour CAMWEB,\n\n" +
+        "Nom : " + nom + "\n" +
+        "E-mail : " + email + "\n" +
+        "Service demandé : " + service + "\n" +
+        "Description du projet : " + message;
+
+    ouvrirWhatsApp(texte);
+
+});
+
+</script>
+
+</body>
+</html>
