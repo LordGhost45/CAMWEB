@@ -1524,10 +1524,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 function ouvrirWhatsApp(message) {
 
-    if (WHATSAPP_NUMBER === "237655673601") {
-        alert("Veuillez configurer votre numéro WhatsApp dans le code.");
-        return;
-    }
+    const WHATSAPP_NUMBER = "237655673601";
 
     const url = "https://wa.me/" +
         WHATSAPP_NUMBER +
