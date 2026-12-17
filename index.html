@@ -5,18 +5,120 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="CAMWEB, votre agence de solutions numériques à Douala et au Cameroun. Création de sites web, boutiques e-commerce, infographie, design graphique, marketing digital, montage vidéo et assistance informatique.">
-<!-- SEO -->
+
 <meta name="robots" content="index, follow">
 <meta name="author" content="CAMWEB">
 <meta name="language" content="French">
 <meta name="theme-color" content="#0a2a6e">
 
-<!-- PARTAGE WHATSAPP ET FACEBOOK -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="CAMWEB | Solutions numériques au Cameroun">
 <meta property="og:description" content="Création web, design graphique, marketing digital et services numériques. Concrétisons vos projets avec CAMWEB.">
 <meta property="og:locale" content="fr_CM">
 <title>CAMWEB | Création de sites web et services numériques à Douala</title>
+
+<section class="shop" id="boutique">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>BOUTIQUE CAMWEB</small>
+            <h2>Équipez-vous avec le bon ordinateur</h2>
+            <p>Découvrez nos ordinateurs et contactez-nous pour connaître les disponibilités et les prix.</p>
+        </div>
+
+        <div class="shop-tools">
+            <input type="search" id="shopSearch" placeholder="Rechercher un ordinateur...">
+
+            <select id="shopCategory">
+                <option value="all">Toutes les catégories</option>
+                <option value="bureautique">Bureautique</option>
+                <option value="etudes">Études</option>
+                <option value="professionnel">Professionnel</option>
+                <option value="gaming">Gaming</option>
+                <option value="bureau">PC de bureau</option>
+            </select>
+        </div>
+
+        <div class="shop-grid" id="shopGrid">
+
+            <article class="shop-card" data-category="bureautique" data-search="hp portable bureautique">
+                <div class="shop-visual">💻</div>
+                <div class="shop-content">
+                    <span class="shop-tag">Bureautique</span>
+                    <h3>PC portable HP</h3>
+                    <p>Pour les tâches quotidiennes, Internet et les logiciels de bureau.</p>
+                    <div class="shop-price">Prix sur demande</div>
+                    <button class="btn shop-order" data-product="PC portable HP">Demander la disponibilité</button>
+                </div>
+            </article>
+
+            <article class="shop-card" data-category="etudes" data-search="dell portable etudes">
+                <div class="shop-visual">💻</div>
+                <div class="shop-content">
+                    <span class="shop-tag">Études</span>
+                    <h3>PC portable Dell</h3>
+                    <p>Pour les étudiants, les recherches et les travaux scolaires.</p>
+                    <div class="shop-price">Prix sur demande</div>
+                    <button class="btn shop-order" data-product="PC portable Dell">Demander la disponibilité</button>
+                </div>
+            </article>
+
+            <article class="shop-card" data-category="professionnel" data-search="lenovo professionnel">
+                <div class="shop-visual">💻</div>
+                <div class="shop-content">
+                    <span class="shop-tag">Professionnel</span>
+                    <h3>PC portable Lenovo</h3>
+                    <p>Pour le travail et les activités professionnelles.</p>
+                    <div class="shop-price">Prix sur demande</div>
+                    <button class="btn shop-order" data-product="PC portable Lenovo">Demander la disponibilité</button>
+                </div>
+            </article>
+
+            <article class="shop-card" data-category="gaming" data-search="asus gaming jeux">
+                <div class="shop-visual">🎮</div>
+                <div class="shop-content">
+                    <span class="shop-tag">Gaming</span>
+                    <h3>PC portable ASUS</h3>
+                    <p>Pour les jeux vidéo et les activités multimédias.</p>
+                    <div class="shop-price">Prix sur demande</div>
+                    <button class="btn shop-order" data-product="PC portable ASUS">Demander la disponibilité</button>
+                </div>
+            </article>
+
+            <article class="shop-card" data-category="bureau" data-search="ordinateur bureau pc fixe">
+                <div class="shop-visual">🖥️</div>
+                <div class="shop-content">
+                    <span class="shop-tag">PC de bureau</span>
+                    <h3>Ordinateur de bureau</h3>
+                    <p>Pour les bureaux, entreprises et établissements.</p>
+                    <div class="shop-price">Prix sur demande</div>
+                    <button class="btn shop-order" data-product="Ordinateur de bureau">Demander la disponibilité</button>
+                </div>
+            </article>
+
+            <article class="shop-card" data-category="bureautique" data-search="acer portable bureautique">
+                <div class="shop-visual">💻</div>
+                <div class="shop-content">
+                    <span class="shop-tag">Bureautique</span>
+                    <h3>PC portable Acer</h3>
+                    <p>Une solution polyvalente pour les besoins informatiques courants.</p>
+                    <div class="shop-price">Prix sur demande</div>
+                    <button class="btn shop-order" data-product="PC portable Acer">Demander la disponibilité</button>
+                </div>
+            </article>
+
+            <p class="shop-empty" id="shopEmpty">
+                Aucun ordinateur ne correspond à votre recherche.
+            </p>
+
+        </div>
+
+        <div class="shop-note">
+            <strong>Information :</strong> les modèles présentés sont des exemples. Les prix et disponibilités seront confirmés par CAMWEB.
+        </div>
+
+    </div>
+</section>
 
 <style>
 :root {
@@ -59,7 +161,6 @@ button {
     margin: auto;
 }
 
-/* HEADER */
 
 header {
     position: sticky;
@@ -204,7 +305,6 @@ nav {
     100% { opacity: 0; }
 }
 
-/* VOILE BLEU TRANSPARENT */
 
 .hero::before {
     content: "";
@@ -218,7 +318,6 @@ nav {
     z-index: 1;
 }
 
-/* CONTENU DE L'ACCUEIL */
 
 .hero-content {
     position: relative;
@@ -628,8 +727,6 @@ section {
     font-size: 13px;
 }
 
-/* OFFRES */
-
 .pricing {
     background: var(--fond);
 }
@@ -705,7 +802,6 @@ section {
     width: 100%;
 }
 
-/* CONTACT */
 
 .contact {
     background: linear-gradient(120deg, #0a2a6e, #123f87);
@@ -958,6 +1054,142 @@ footer p {
         gap: 15px;
     }
 }
+
+/* BOUTIQUE INFORMATIQUE */
+
+.shop {
+    background: #f7f9fe;
+}
+
+.shop-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.shop-tools input,
+.shop-tools select {
+    min-width: 210px;
+    padding: 13px 15px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.shop-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    transition: .25s;
+}
+
+.shop-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--ombre);
+}
+
+.shop-visual {
+    min-height: 180px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #e5edfc, #f7f9ff);
+    color: var(--bleu-nuit);
+    font-size: 65px;
+}
+
+.shop-content {
+    padding: 22px;
+}
+
+.shop-tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #e8efff;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.shop-content h3 {
+    color: var(--bleu-nuit);
+    font-size: 19px;
+    margin: 10px 0;
+}
+
+.shop-content p {
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.shop-price {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.shop-card .btn {
+    width: 100%;
+    cursor: pointer;
+}
+
+.shop-note {
+    margin: 25px auto 0;
+    padding: 15px;
+    background: white;
+    border-left: 4px solid var(--jaune);
+    font-size: 13px;
+}
+
+.shop-empty {
+    display: none;
+    text-align: center;
+    padding: 25px;
+    grid-column: 1 / -1;
+}
+
+@media(max-width: 850px) {
+    .shop-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 560px) {
+    .shop-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-tools input,
+    .shop-tools select {
+        width: 100%;
+    }
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.header-logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
 </style>
 
 <link rel="icon" type="image/jpeg" href="/images/08-favicon.jpeg">
@@ -974,6 +1206,7 @@ footer p {
             <a href="#accueil">Accueil</a>
             <a href="#apropos">À propos</a>
             <a href="#services">Services</a>
+            <a href="#boutique">Boutique</a>
             <a href="#realisations">Réalisations</a>
             <a href="#offres">Offres</a>
             <a href="#contact" class="btn">Nous contacter</a>
@@ -989,6 +1222,9 @@ footer p {
 <!-- ACCUEIL -->
 
 <section class="hero" id="accueil">
+    <div class="header-logo">
+    <img src="images/08-favicon.jpeg" alt="Logo CAMWEB">
+</div>
 
     <!-- CARROUSEL DE PHOTOS -->
     <div class="hero-slides">
@@ -1480,6 +1716,48 @@ footer p {
 </button>
 
 <script>
+/* RECHERCHE ET FILTRE DE LA BOUTIQUE */
+
+const shopSearch = document.getElementById("shopSearch");
+const shopCategory = document.getElementById("shopCategory");
+const shopCards = document.querySelectorAll(".shop-card");
+const shopEmpty = document.getElementById("shopEmpty");
+
+function filtrerBoutique() {
+    const recherche = shopSearch.value.toLowerCase().trim();
+    const categorie = shopCategory.value;
+    let visibles = 0;
+
+    shopCards.forEach(carte => {
+        const texte = (carte.dataset.search + " " + carte.innerText).toLowerCase();
+
+        const correspondRecherche = texte.includes(recherche);
+        const correspondCategorie = categorie === "all" || carte.dataset.category === categorie;
+
+        const afficher = correspondRecherche && correspondCategorie;
+
+        carte.style.display = afficher ? "" : "none";
+
+        if (afficher) visibles++;
+    });
+
+    shopEmpty.style.display = visibles === 0 ? "block" : "none";
+}
+
+shopSearch.addEventListener("input", filtrerBoutique);
+shopCategory.addEventListener("change", filtrerBoutique);
+
+/* COMMANDES WHATSAPP */
+
+document.querySelectorAll(".shop-order").forEach(bouton => {
+    bouton.addEventListener("click", () => {
+        const produit = bouton.dataset.product;
+
+        ouvrirWhatsApp(
+            "Bonjour CAMWEB, je souhaite connaître la disponibilité, les caractéristiques et le prix de : " + produit + "."
+        );
+    });
+});
 
 /* CONFIGURATION */
 
