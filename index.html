@@ -15,110 +15,9 @@
 <meta property="og:title" content="CAMWEB | Solutions numériques au Cameroun">
 <meta property="og:description" content="Création web, design graphique, marketing digital et services numériques. Concrétisons vos projets avec CAMWEB.">
 <meta property="og:locale" content="fr_CM">
-<title>CAMWEB | Création de sites web et services numériques à Douala</title>
+<title>CAMWEB | Agence numérique à Douala</title>
+<meta name="description" content="CAMWEB propose la création de sites web, l'infographie, le marketing digital et l'assistance informatique au Cameroun.">
 
-<section class="shop" id="boutique">
-    <div class="container">
-
-        <div class="section-heading">
-            <small>BOUTIQUE CAMWEB</small>
-            <h2>Équipez-vous avec le bon ordinateur</h2>
-            <p>Découvrez nos ordinateurs et contactez-nous pour connaître les disponibilités et les prix.</p>
-        </div>
-
-        <div class="shop-tools">
-            <input type="search" id="shopSearch" placeholder="Rechercher un ordinateur...">
-
-            <select id="shopCategory">
-                <option value="all">Toutes les catégories</option>
-                <option value="bureautique">Bureautique</option>
-                <option value="etudes">Études</option>
-                <option value="professionnel">Professionnel</option>
-                <option value="gaming">Gaming</option>
-                <option value="bureau">PC de bureau</option>
-            </select>
-        </div>
-
-        <div class="shop-grid" id="shopGrid">
-
-            <article class="shop-card" data-category="bureautique" data-search="hp portable bureautique">
-                <div class="shop-visual">💻</div>
-                <div class="shop-content">
-                    <span class="shop-tag">Bureautique</span>
-                    <h3>PC portable HP</h3>
-                    <p>Pour les tâches quotidiennes, Internet et les logiciels de bureau.</p>
-                    <div class="shop-price">Prix sur demande</div>
-                    <button class="btn shop-order" data-product="PC portable HP">Demander la disponibilité</button>
-                </div>
-            </article>
-
-            <article class="shop-card" data-category="etudes" data-search="dell portable etudes">
-                <div class="shop-visual">💻</div>
-                <div class="shop-content">
-                    <span class="shop-tag">Études</span>
-                    <h3>PC portable Dell</h3>
-                    <p>Pour les étudiants, les recherches et les travaux scolaires.</p>
-                    <div class="shop-price">Prix sur demande</div>
-                    <button class="btn shop-order" data-product="PC portable Dell">Demander la disponibilité</button>
-                </div>
-            </article>
-
-            <article class="shop-card" data-category="professionnel" data-search="lenovo professionnel">
-                <div class="shop-visual">💻</div>
-                <div class="shop-content">
-                    <span class="shop-tag">Professionnel</span>
-                    <h3>PC portable Lenovo</h3>
-                    <p>Pour le travail et les activités professionnelles.</p>
-                    <div class="shop-price">Prix sur demande</div>
-                    <button class="btn shop-order" data-product="PC portable Lenovo">Demander la disponibilité</button>
-                </div>
-            </article>
-
-            <article class="shop-card" data-category="gaming" data-search="asus gaming jeux">
-                <div class="shop-visual">🎮</div>
-                <div class="shop-content">
-                    <span class="shop-tag">Gaming</span>
-                    <h3>PC portable ASUS</h3>
-                    <p>Pour les jeux vidéo et les activités multimédias.</p>
-                    <div class="shop-price">Prix sur demande</div>
-                    <button class="btn shop-order" data-product="PC portable ASUS">Demander la disponibilité</button>
-                </div>
-            </article>
-
-            <article class="shop-card" data-category="bureau" data-search="ordinateur bureau pc fixe">
-                <div class="shop-visual">🖥️</div>
-                <div class="shop-content">
-                    <span class="shop-tag">PC de bureau</span>
-                    <h3>Ordinateur de bureau</h3>
-                    <p>Pour les bureaux, entreprises et établissements.</p>
-                    <div class="shop-price">Prix sur demande</div>
-                    <button class="btn shop-order" data-product="Ordinateur de bureau">Demander la disponibilité</button>
-                </div>
-            </article>
-
-            <article class="shop-card" data-category="bureautique" data-search="acer portable bureautique">
-                <div class="shop-visual">💻</div>
-                <div class="shop-content">
-                    <span class="shop-tag">Bureautique</span>
-                    <h3>PC portable Acer</h3>
-                    <p>Une solution polyvalente pour les besoins informatiques courants.</p>
-                    <div class="shop-price">Prix sur demande</div>
-                    <button class="btn shop-order" data-product="PC portable Acer">Demander la disponibilité</button>
-                </div>
-            </article>
-
-            <p class="shop-empty" id="shopEmpty">
-                Aucun ordinateur ne correspond à votre recherche.
-            </p>
-
-        </div>
-
-        <div class="shop-note">
-            <strong>Information :</strong> les modèles présentés sont des exemples. Les prix et disponibilités seront confirmés par CAMWEB.
-        </div>
-
-    </div>
-</section>
 
 <style>
 :root {
@@ -1081,8 +980,8 @@ footer p {
 
 .shop-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
 }
 
 .shop-card {
@@ -1190,6 +1089,570 @@ footer p {
     object-fit: contain;
 }
 
+.shop-visual img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    display: block;
+}
+
+/* AFFICHAGE DES PHOTOS DE LA BOUTIQUE */
+
+.shop-visual {
+    width: 100%;
+    height: 280px;
+    padding: 12px;
+    background: #f5f7fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+}
+
+.shop-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+/* GRILLE DES PRODUITS */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* CARTES PRODUITS */
+.shop-card {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+/* PHOTOS */
+.shop-visual {
+    width: 100%;
+    height: 230px;
+    padding: 12px;
+    background: #f5f7fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shop-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* TABLETTES */
+@media (max-width: 900px) {
+    .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TÉLÉPHONES */
+@media (max-width: 550px) {
+    .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .shop-visual {
+        height: 160px;
+    }
+}/* ==================================
+   NOUVEAU DESIGN BOUTIQUE CAMWEB
+================================== */
+
+.shop {
+    background: #f5f7fb;
+    padding: 90px 0;
+}
+
+.shop .section-heading {
+    margin-bottom: 35px;
+}
+
+.shop-tools {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.shop-tools input,
+.shop-tools select {
+    padding: 14px 18px;
+    border: 1px solid #dce3ef;
+    border-radius: 9px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.shop-tools input {
+    flex: 1;
+    max-width: 450px;
+}
+
+.shop-tools select {
+    min-width: 210px;
+}
+
+.shop-tools input:focus,
+.shop-tools select:focus {
+    border-color: #1459e0;
+}
+
+/* GRILLE */
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* CARTE PRODUIT */
+
+.shop-card {
+    background: white;
+    border: 1px solid #e7ebf2;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: .3s ease;
+    box-shadow: 0 4px 15px rgba(10,42,110,.035);
+}
+
+.shop-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(10,42,110,.12);
+    border-color: #cbdcff;
+}
+
+/* ZONE IMAGE */
+
+.shop-visual {
+    height: 245px;
+    width: 100%;
+    padding: 20px;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #edf0f5;
+    overflow: hidden;
+}
+
+.shop-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform .4s ease;
+}
+
+.shop-card:hover .shop-visual img {
+    transform: scale(1.06);
+}
+
+/* INFORMATIONS PRODUIT */
+
+.shop-content {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.shop-tag {
+    display: inline-flex;
+    align-self: flex-start;
+    background: #eaf1ff;
+    color: #1459e0;
+    padding: 6px 11px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.shop-content h3 {
+    color: #0a2a6e;
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 13px 0;
+    min-height: 48px;
+}
+
+/* CARACTÉRISTIQUES */
+
+.shop-content ul {
+    list-style: none;
+    margin: 5px 0 18px;
+    padding: 0;
+    flex: 1;
+}
+
+.shop-content li {
+    position: relative;
+    padding: 7px 0 7px 17px;
+    border-bottom: 1px solid #f0f2f6;
+    color: #68758a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.shop-content li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #1459e0;
+    font-weight: bold;
+}
+
+/* PRIX */
+
+.shop-price {
+    color: #1459e0;
+    font-size: 23px;
+    font-weight: 900;
+    margin: 12px 0 17px;
+}
+
+/* BOUTON ACHAT */
+
+.shop-order {
+    width: 100%;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 13px;
+    letter-spacing: .2px;
+}
+
+/* MESSAGE VIDE */
+
+.shop-empty {
+    grid-column: 1 / -1;
+    padding: 35px;
+    text-align: center;
+    color: #718096;
+    background: white;
+    border-radius: 12px;
+}
+
+/* TABLETTES */
+
+@media(max-width: 900px) {
+    .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TÉLÉPHONES */
+
+@media(max-width: 560px) {
+    .shop {
+        padding: 60px 0;
+    }
+
+    .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .shop-visual {
+        height: 145px;
+        padding: 10px;
+    }
+
+    .shop-content {
+        padding: 13px;
+    }
+
+    .shop-content h3 {
+        font-size: 14px;
+        min-height: 40px;
+    }
+
+    .shop-content li {
+        font-size: 10px;
+        padding: 5px 0 5px 13px;
+    }
+
+    .shop-price {
+        font-size: 17px;
+    }
+
+    .shop-order {
+        font-size: 11px;
+        padding: 10px 5px;
+    }
+
+    .shop-tools {
+        flex-direction: column;
+    }
+
+    .shop-tools input,
+    .shop-tools select {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* ==================================
+   NOUVEAU DESIGN BOUTIQUE CAMWEB
+================================== */
+
+.shop {
+    background: #f5f7fb;
+    padding: 90px 0;
+}
+
+.shop .section-heading {
+    margin-bottom: 35px;
+}
+
+.shop-tools {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.shop-tools input,
+.shop-tools select {
+    padding: 14px 18px;
+    border: 1px solid #dce3ef;
+    border-radius: 9px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.shop-tools input {
+    flex: 1;
+    max-width: 450px;
+}
+
+.shop-tools select {
+    min-width: 210px;
+}
+
+.shop-tools input:focus,
+.shop-tools select:focus {
+    border-color: #1459e0;
+}
+
+/* GRILLE */
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* CARTE PRODUIT */
+
+.shop-card {
+    background: white;
+    border: 1px solid #e7ebf2;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: .3s ease;
+    box-shadow: 0 4px 15px rgba(10,42,110,.035);
+}
+
+.shop-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(10,42,110,.12);
+    border-color: #cbdcff;
+}
+
+/* ZONE IMAGE */
+
+.shop-visual {
+    height: 245px;
+    width: 100%;
+    padding: 20px;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #edf0f5;
+    overflow: hidden;
+}
+
+.shop-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform .4s ease;
+}
+
+.shop-card:hover .shop-visual img {
+    transform: scale(1.06);
+}
+
+/* INFORMATIONS PRODUIT */
+
+.shop-content {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.shop-tag {
+    display: inline-flex;
+    align-self: flex-start;
+    background: #eaf1ff;
+    color: #1459e0;
+    padding: 6px 11px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.shop-content h3 {
+    color: #0a2a6e;
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 13px 0;
+    min-height: 48px;
+}
+
+/* CARACTÉRISTIQUES */
+
+.shop-content ul {
+    list-style: none;
+    margin: 5px 0 18px;
+    padding: 0;
+    flex: 1;
+}
+
+.shop-content li {
+    position: relative;
+    padding: 7px 0 7px 17px;
+    border-bottom: 1px solid #f0f2f6;
+    color: #68758a;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.shop-content li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #1459e0;
+    font-weight: bold;
+}
+
+/* PRIX */
+
+.shop-price {
+    color: #1459e0;
+    font-size: 23px;
+    font-weight: 900;
+    margin: 12px 0 17px;
+}
+
+/* BOUTON ACHAT */
+
+.shop-order {
+    width: 100%;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 13px;
+    letter-spacing: .2px;
+}
+
+/* MESSAGE VIDE */
+
+.shop-empty {
+    grid-column: 1 / -1;
+    padding: 35px;
+    text-align: center;
+    color: #718096;
+    background: white;
+    border-radius: 12px;
+}
+
+/* TABLETTES */
+
+@media(max-width: 900px) {
+    .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TÉLÉPHONES */
+
+@media(max-width: 560px) {
+    .shop {
+        padding: 60px 0;
+    }
+
+    .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .shop-visual {
+        height: 145px;
+        padding: 10px;
+    }
+
+    .shop-content {
+        padding: 13px;
+    }
+
+    .shop-content h3 {
+        font-size: 14px;
+        min-height: 40px;
+    }
+
+    .shop-content li {
+        font-size: 10px;
+        padding: 5px 0 5px 13px;
+    }
+
+    .shop-price {
+        font-size: 17px;
+    }
+
+    .shop-order {
+        font-size: 11px;
+        padding: 10px 5px;
+    }
+
+    .shop-tools {
+        flex-direction: column;
+    }
+
+    .shop-tools input,
+    .shop-tools select {
+        width: 100%;
+        max-width: none;
+    }
+}
 </style>
 
 <link rel="icon" type="image/jpeg" href="/images/08-favicon.jpeg">
@@ -1450,6 +1913,149 @@ footer p {
     </div>
 </section>
 
+<section class="shop" id="boutique">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>BOUTIQUE CAMWEB</small>
+            <h2>Équipez-vous avec le bon ordinateur</h2>
+            <p>Découvrez nos ordinateurs et contactez-nous pour connaître les disponibilités et les prix.</p>
+        </div>
+
+        <div class="shop-tools">
+            <input type="search" id="shopSearch" placeholder="Rechercher un ordinateur...">
+
+            <select id="shopCategory">
+                <option value="all">Toutes les catégories</option>
+                <option value="bureautique">Bureautique</option>
+                <option value="etudes">Études</option>
+                <option value="professionnel">Professionnel</option>
+                <option value="bureau">PC de bureau</option>
+            </select>
+        </div>
+
+        <div class="shop-grid" id="shopGrid">
+
+            <article class="shop-card" data-category="bureautique" data-search="hp portable bureautique">
+                <div class="shop-visual">
+    <img src="images/09-HP.jpeg" alt="Ordinateur HP ELITEBOOK">
+</div>
+                <div class="shop-content">
+                    <span class="shop-tag">Bureautique</span>
+                    <h3>HP ELITEBOOK 840 G7 Notebook PC</h3>
+                    <ul>
+                        <li>CPU: Intel Core i5-10810U @1.60GHz (Turbo 2.21GHz / 4.49GHz max) 10th Gen</li>
+                        <li>4 Cores 8 Threads</li>
+                        <li>RAM: 16.0GB DDR4</li> 
+                        <li>Storage: 256GB SSD</li> 
+                        <li>Display: 14" FHD 1920x1080</li>
+                        <li>GPU: Intel(R) UHD Graphics 128MB</li> 
+                        <li>OS: Windows 11 Pro</li> 
+                        <li>MS Office Pack installed</li> 
+                        <li>Battery life excellent.</li>
+                    </ul>
+                    <div class="shop-price">195000 FCFA</div>
+                    <button class="btn shop-order" data-product="PC portable HP">Acheter</button>
+                </div>
+            </article>
+
+            <article class="shop-card" data-category="etudes" data-search="dell portable etudes">
+                <div class="shop-visual">
+                    <img src="images/10-LENOVO.jpeg" alt="Ordinateur Lenovo">
+                </div>
+                <div class="shop-content">
+                    <span class="shop-tag">Études</span>
+                    <h3>Lenovo ThinkPad T14</h3>
+                    <ul>
+                        <li>Processeur: Intel® Core™ i7-10610U  2.3GHz  jusqu'à 5.0Ghz  10ᵉ Génération Mémoire</li>
+                        <li>RAM: 16Go DDR4 (3200 MHz) — Optimisée pour le multitâche intensif</li>
+                        <li>Stockage : SSD NVMe 256Go  Ultra Rapide</li>
+                        <li>Écran : 14" Full HD (1920×1080)  Dalle IPS Anti-reflets  Large angle de vision</li>
+                        <li>Audio : Haut-parleurs Stéréo certifiés Harman</li>
+                        <li>Caméra : HD 720p Wide Vision  Double micro + Filtrage de bruit  Parfait pour Visio</li>
+                        <li>Lecteur d’empreinte digitale</li>
+                        <li>Connectivité & Ports : USB-C, USB 3.2, HDMI, Wi-Fi, Bluetooth</li>
+                        <li>Autonomie : Très bonne tenue de batterie</li>
+                        <li>État :  Excellent  Très peu utilisé.</li>
+                    </ul>
+                    <div class="shop-price">195000 FCFA</div>
+                    <button class="btn shop-order" data-product="PC portable Lenovo">Demander la disponibilité</button>
+                </div>
+            </article>
+
+            <article class="shop-card" data-category="professionnel" data-search="lenovo professionnel">
+                <div class="shop-visual">
+                    <img src="images/11-LENOVO LOQ.jpeg" alt="Ordinateur Lenovo">
+                </div>
+                <div class="shop-content">
+                    <span class="shop-tag">Professionnel</span>
+                    <h3>LENOVO LOQ 15IAX9 TYPE 83GS</h3>
+                    <ul>
+                        <li>Intel® Core™ i7-14700HX (14ᵉ génération) — 28 CPUs (jusqu'à ~2,1 GHz de base / mode Turbo)</li>
+                        <li>Carte graphique : NVIDIA® GeForce RTX™ 5050 Laptop GPU (~8 Go GDDR7 dédiés / ~16 Go mémoire graphique totale) + graphique intégrée</li>
+                        <li>Mémoire RAM : 16 Go RAM (16 384 Mo)</li>
+                        <li>Stockage : 512 Go SSD</li>
+                        <li>Écran : 15,6 pouces Full HD (1920 × 1080)</li>
+                        <li>Système : Windows 11 Famille Unilingue 64 bits (installé)</li>
+                        <li>Ports & Sans-fil : Wi-Fi, Bluetooth®, ports USB / HDMI / RJ45 / Jack selon configuration d'origine</li>
+                        <li>Équipements : Clavier rétroéclairé avec pavé numérique, DirectX 12 / DirectX 12 Ultimate activé.</li>
+                    </ul>
+                    <div class="shop-price">860000 FCFA</div>
+                    <button class="btn shop-order" data-product="PC portable Lenovo">Demander la disponibilité</button>
+                </div>
+            </article>
+
+            <article class="shop-card" data-category="gaming" data-search="asus gaming jeux">
+                <div class="shop-visual">
+                    <img src="images/12-DELL SLIM.jpeg" alt="Ordinateur DELL">
+                </div>
+                <div class="shop-content">
+                    <span class="shop-tag">Gaming</span>
+                    <h3>DELL LATITUDE  3380  Ultra slim</h3>
+                    <ul>
+                        <li>Intel® CORE I3-6005U 6th gen 2.0ghz ~ UP to 3.5 GHz turbo boost</li>
+                        <li>Stockage 500 GB HDD extensible jusqu'à 1to</li>
+                        <li>RAM 04 Gb extensible jusqu'à 16GB</li>
+                        <li>Cartes graphique Intel HD Graphics couplé a 2gb mémoire graphique total</li>
+                        <li>USB 3.0, WI-FI, Bluetooth, Webcam , RJ-45, HDMI...etc</li>
+                        <li>Écran  TACTILE 14"POUCES FHD</li>
+                        <li>Autonomie  Batteries puissante</li>
+                    <li>Windows 10 Professionnel 64 bits + logiciel de base installer gratuitement.</li>
+                    </ul>
+                    <div class="shop-price">105000 FCFA</div>
+                    <button class="btn shop-order" data-product="PC portable DELL">Demander la disponibilité</button>
+                </div>
+            </article>
+
+            <article class="shop-card" data-category="bureau" data-search="ordinateur bureau pc fixe">
+                <div class="shop-visual">
+                    <img src="images/13-LENOVO slim.jpeg" alt="Ordinateur Lenovo">
+                </div>
+                <div class="shop-content">
+                    <span class="shop-tag">PC de bureau</span>
+                    <h3>LENOVO THINKPAD T490s</h3>
+                    <ul>
+                        <li>Processor: Intel Core i7 (8th Gen, Quad-Core up to 4.8GHz)</li>
+                        <li>RAM 16GB DDR4-2400MHz</li>
+                        <li>Storage 256GB High-Speed M.2 PCIe NVMe SSD</li>
+                        <li>Display 14-inch Full HD (1920 x 1080) IPS Anti-Glare Screen</li>
+                        <li>Intel UHD Graphics 620</li>
+                        <li>Backlit ThinkPad keyboard</li>
+                        <li>Connectivity: Wi-Fi, Bluetooth 5.0, Thunderbolt 3 (USB-C), USB-C, 2x USB 3.1, HDMI, MicroSD & Audio Jack</li>
+                        <li>OS Windows 11.</li>
+                    </ul>
+                    <div class="shop-price">175000 FCFA</div>
+                    <button class="btn shop-order" data-product="Ordinateur de bureau">Demander la disponibilité</button>
+                </div>
+            </article>
+            <p class="shop-empty" id="shopEmpty">
+                Aucun ordinateur ne correspond à votre recherche.
+            </p>
+
+        </div>
+
+    </div>
+</section>
 <!-- AVANTAGES -->
 
 <section class="advantages">
@@ -1754,7 +2360,7 @@ document.querySelectorAll(".shop-order").forEach(bouton => {
         const produit = bouton.dataset.product;
 
         ouvrirWhatsApp(
-            "Bonjour CAMWEB, je souhaite connaître la disponibilité, les caractéristiques et le prix de : " + produit + "."
+            "Bonjour CAMWEB, je souhaite en savoir d`avantange : " + produit + "."
         );
     });
 });
