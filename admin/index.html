@@ -1,0 +1,147 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration | CAMWEB</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef3fc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.box {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px #0002;
+}
+h2 { color: #0a2a6e; text-align: center; }
+input, button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 14px;
+    box-sizing: border-box;
+    border-radius: 7px;
+}
+input { border: 1px solid #ccc; }
+button {
+    border: none;
+    background: #1459e0;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+#message { text-align: center; margin-top: 15px; }
+#dashboard { display: none; }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <div id="login">
+        <h2>CAMWEB ADMIN</h2>
+        <p>Connexion à votre espace privé</p>
+        <input type="email" id="email" placeholder="Adresse e-mail">
+        <input type="password" id="password" placeholder="Mot de passe">
+        <button id="loginBtn">Se connecter</button>
+        <p id="message"></p>
+    </div>
+
+    <div id="dashboard">
+        <h2>Bienvenue sur CAMWEB</h2>
+        <p>Votre espace administrateur est accessible.</p>
+        <button id="logoutBtn">Déconnexion</button>
+    </div>
+</div>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const supabase = createClient(
+    "https://ddgrscjakbyxwtnywysx.supabase.co/rest/v1/",
+    "sb_publishable__xPqKVb4z_GkPCidiCBj5A_nyfNOpSb"
+);
+
+const login = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+async function verifierAdministrateur(session) {
+    if (!session) {
+        login.style.display = "block";
+        dashboard.style.display = "none";
+        return;
+    }
+
+    message.textContent = "Vérification des autorisations...";
+
+    try {
+        const response = await fetch("/.netlify/functions/admin-check", {
+            headers: {
+                Authorization: `Bearer ${session.access_token}`
+            }
+        });
+
+        const resultat = await response.json();
+
+        if (!response.ok || !resultat.authorized) {
+            await supabase.auth.signOut();
+            login.style.display = "block";
+            dashboard.style.display = "none";
+            message.textContent = "Accès administrateur refusé.";
+            return;
+        }
+
+        login.style.display = "none";
+        dashboard.style.display = "block";
+        message.textContent = "";
+
+    } catch (error) {
+        message.textContent = "Impossible de vérifier les autorisations.";
+    }
+}
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+    message.textContent = "Connexion en cours...";
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value
+    });
+
+    if (error) {
+        message.textContent = "Identifiants incorrects ou connexion impossible.";
+        return;
+    }
+
+    await verifierAdministrateur(data.session);
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    dashboard.style.display = "none";
+    login.style.display = "block";
+    message.textContent = "Vous êtes déconnecté.";
+});
+
+const { data } = await supabase.auth.getSession();
+await verifierAdministrateur(data.session);
+
+supabase.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") {
+        login.style.display = "block";
+        dashboard.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
