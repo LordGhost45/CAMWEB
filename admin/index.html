@@ -38,6 +38,35 @@ button {
     font-weight: bold;
     cursor: pointer;
 }
+
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-container input {
+    width: 100%;
+    padding-right: 45px;
+    box-sizing: border-box;
+}
+
+#togglePassword {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+}
+
+#togglePassword:hover {
+    color: #1459e0;
+}
 #message { text-align: center; margin-top: 15px; }
 #dashboard { display: none; }
 </style>
@@ -49,7 +78,18 @@ button {
         <h2>CAMWEB ADMIN</h2>
         <p>Connexion à votre espace privé</p>
         <input type="email" id="email" placeholder="Adresse e-mail">
-        <input type="password" id="password" placeholder="Mot de passe">
+      <div class="password-container">
+    <input type="password" id="password" placeholder="Mot de passe">
+
+    <button type="button" id="togglePassword" aria-label="Afficher le mot de passe">
+        <svg id="eyeIcon" viewBox="0 0 24 24" width="21" height="21"
+             fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+    </button>
+</div>
         <p>
   <a href="#" id="forgotPassword" style="color:#1459e0;">
     Mot de passe oublié ?
@@ -167,6 +207,25 @@ supabase.auth.onAuthStateChange((event, session) => {
         login.style.display = "block";
         dashboard.style.display = "none";
     }
+});
+
+const togglePassword = document.getElementById("togglePassword");
+const passwordInput = document.getElementById("password");
+const eyeIcon = document.getElementById("eyeIcon");
+
+togglePassword.addEventListener("click", () => {
+    const visible = passwordInput.type === "text";
+
+    passwordInput.type = visible ? "password" : "text";
+
+    eyeIcon.innerHTML = visible
+        ? '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'
+        : '<path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A11 11 0 0 1 12 5c6.5 0 10 7 10 7a13 13 0 0 1-3 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10 10 0 0 0 3-.5"/>';
+
+    togglePassword.setAttribute(
+        "aria-label",
+        visible ? "Afficher le mot de passe" : "Masquer le mot de passe"
+    );
 });
 </script>
 
