@@ -73,6 +73,29 @@ const supabase = createClient(
     "https://ddgrscjakbyxwtnywysx.supabase.co",
     "sb_publishable__xPqKVb4z_GkPCidiCBj5A_nyfNOpSb"
 );
+    document.getElementById("forgotPassword").addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+
+    if (!email) {
+        message.textContent = "Entre d'abord ton adresse e-mail.";
+        return;
+    }
+
+    message.textContent = "Envoi du lien de récupération...";
+
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: "https://camweb-services.netlify.app/admin/reset-password.html"
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent = "Un lien de réinitialisation vient de t'être envoyé.";
+});
 
 const login = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
