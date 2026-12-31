@@ -69,6 +69,35 @@ button {
 }
 #message { text-align: center; margin-top: 15px; }
 #dashboard { display: none; }
+
+#togglePassword {
+    position: absolute !important;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 35px;
+    height: 35px;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    background: transparent !important;
+    border: none !important;
+    color: #64748b !important;
+    cursor: pointer;
+    z-index: 10;
+    padding: 0;
+}
+
+#togglePassword svg {
+    display: block !important;
+    width: 21px;
+    height: 21px;
+}
+
+.password-container {
+    position: relative !important;
+    width: 100%;
+}
 </style>
 </head>
 <body>
